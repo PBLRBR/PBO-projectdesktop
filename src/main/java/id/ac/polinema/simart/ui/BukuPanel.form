@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Form version="1.9" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="int" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="int" value="0" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="int" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="int" value="0" />
+    <AuxValue name="FormSettings_variablesLocal" type="boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="int" value="2" />
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="titleLabel" attributes="0" max="32767" pref="846" />
+            <Component id="filters" attributes="0" max="32767" pref="846" />
+            <Component id="bookScroll" attributes="0" max="32767" pref="846" />
+            <Component id="actions" attributes="0" max="32767" pref="846" />
+          </Group>
+          <EmptySpace />
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace />
+          <Component id="titleLabel" attributes="0" max="-2" min="-2" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="filters" attributes="0" max="-2" min="-2" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="bookScroll" attributes="0" max="32767" pref="160" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="actions" attributes="0" max="-2" min="-2" />
+          <EmptySpace />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="titleLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Master Buku" />
+      </Properties>
+    </Component>
+    <Container class="javax.swing.JPanel" name="filters">
+      <AuxValues>
+        <AuxValue name="autoSetLayout" type="boolean" value="false" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0" />
+        <Property name="horizontalGap" type="int" value="8" />
+        <Property name="verticalGap" type="int" value="5" />
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="findLabel">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Cari:" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="searchField">
+          <Properties>
+            <Property name="columns" type="int" value="14" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchFieldActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JLabel" name="categoryLabel">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Kategori:" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JComboBox" name="categoryCombo">
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;" />
+          </AuxValues>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;" />
+          </AuxValues>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="inactiveCheck">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Sertakan nonaktif" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="inactiveCheckActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="filterButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Cari" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="filterButtonActionPerformed" />
+          </Events>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="bookScroll">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="boolean" value="true" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="bookTable">
+          <Properties>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="8" rowCount="0">
+                <Column editable="false" title="ID" type="java.lang.Object" />
+                <Column editable="false" title="Judul" type="java.lang.Object" />
+                <Column editable="false" title="Penulis" type="java.lang.Object" />
+                <Column editable="false" title="Kategori" type="java.lang.Object" />
+                <Column editable="false" title="Jenis" type="java.lang.Object" />
+                <Column editable="false" title="Harga" type="java.lang.Object" />
+                <Column editable="false" title="Stok" type="java.lang.Object" />
+                <Column editable="false" title="Aktif" type="java.lang.Object" />
+              </Table>
+            </Property>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="actions">
+      <AuxValues>
+        <AuxValue name="autoSetLayout" type="boolean" value="false" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0" />
+        <Property name="horizontalGap" type="int" value="8" />
+        <Property name="verticalGap" type="int" value="5" />
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JButton" name="addButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Tambah Buku" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="editButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Edit" />
+            <Property name="enabled" type="boolean" value="false" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="editButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="toggleButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Nonaktifkan / Pulihkan" />
+            <Property name="enabled" type="boolean" value="false" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="toggleButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="categoryButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Tambah Kategori" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="categoryButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="refreshButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Muat ulang" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="refreshButtonActionPerformed" />
+          </Events>
+        </Component>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>
