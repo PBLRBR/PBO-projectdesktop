@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Form version="1.9" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="int" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="int" value="0" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="int" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="int" value="0" />
+    <AuxValue name="FormSettings_variablesLocal" type="boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="int" value="2" />
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="titleLabel" attributes="0" max="32767" pref="846" />
+            <Component id="choose" attributes="0" max="32767" pref="846" />
+            <Component id="cartScroll" attributes="0" max="32767" pref="846" />
+            <Component id="cartActions" attributes="0" max="32767" pref="846" />
+            <Component id="payFields" attributes="0" max="32767" pref="846" />
+            <Component id="actions" attributes="0" max="32767" pref="846" />
+          </Group>
+          <EmptySpace />
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace />
+          <Component id="titleLabel" attributes="0" max="-2" min="-2" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="choose" attributes="0" max="-2" min="-2" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="cartScroll" attributes="0" max="32767" pref="160" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="cartActions" attributes="0" max="-2" min="-2" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="payFields" attributes="0" max="-2" min="-2" />
+          <EmptySpace type="unrelated" max="-2" attributes="0" />
+          <Component id="actions" attributes="0" max="-2" min="-2" />
+          <EmptySpace />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="titleLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Kasir Penjualan (POS)" />
+      </Properties>
+    </Component>
+    <Container class="javax.swing.JPanel" name="choose">
+      <AuxValues>
+        <AuxValue name="autoSetLayout" type="boolean" value="false" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0" />
+        <Property name="horizontalGap" type="int" value="8" />
+        <Property name="verticalGap" type="int" value="5" />
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="bookLabel">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Buku:" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JComboBox" name="bookCombo">
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;" />
+          </AuxValues>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;" />
+          </AuxValues>
+        </Component>
+        <Component class="javax.swing.JLabel" name="qtyLabel">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Jumlah:" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="qtyField">
+          <Properties>
+            <Property name="columns" type="int" value="4" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="addButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Tambah Item" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addButtonActionPerformed" />
+          </Events>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="cartScroll">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="boolean" value="true" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="cartTable">
+          <Properties>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="5" rowCount="0">
+                <Column editable="false" title="ID Buku" type="java.lang.Object" />
+                <Column editable="false" title="Judul" type="java.lang.Object" />
+                <Column editable="false" title="Harga" type="java.lang.Object" />
+                <Column editable="false" title="Jumlah" type="java.lang.Object" />
+                <Column editable="false" title="Subtotal" type="java.lang.Object" />
+              </Table>
+            </Property>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="cartActions">
+      <AuxValues>
+        <AuxValue name="autoSetLayout" type="boolean" value="false" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0" />
+        <Property name="horizontalGap" type="int" value="8" />
+        <Property name="verticalGap" type="int" value="5" />
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JButton" name="changeButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Ubah jumlah" />
+            <Property name="enabled" type="boolean" value="false" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="changeButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="removeButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Hapus item" />
+            <Property name="enabled" type="boolean" value="false" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="removeButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="clearButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Kosongkan" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="clearButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="historyButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Riwayat / Invoice" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="historyButtonActionPerformed" />
+          </Events>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="payFields">
+      <AuxValues>
+        <AuxValue name="autoSetLayout" type="boolean" value="false" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
+        <Property name="rows" type="int" value="0" />
+        <Property name="columns" type="int" value="2" />
+        <Property name="horizontalGap" type="int" value="8" />
+        <Property name="verticalGap" type="int" value="8" />
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="payFieldsLabel0">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Nama pembeli" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="buyerField" />
+        <Component class="javax.swing.JLabel" name="payFieldsLabel1">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Metode pembayaran" />
+          </Properties>
+        </Component>
+        <Container class="javax.swing.JPanel" name="methods">
+          <AuxValues>
+            <AuxValue name="autoSetLayout" type="boolean" value="false" />
+          </AuxValues>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+            <Property name="alignment" type="int" value="0" />
+            <Property name="horizontalGap" type="int" value="8" />
+            <Property name="verticalGap" type="int" value="5" />
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JRadioButton" name="cashRadio">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Cash" />
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cashRadioActionPerformed" />
+              </Events>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="qrisRadio">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="QRIS manual" />
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="qrisRadioActionPerformed" />
+              </Events>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Component class="javax.swing.JLabel" name="payFieldsLabel2">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Uang tunai (Rp)" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="cashField" />
+        <Component class="javax.swing.JLabel" name="payFieldsLabel3">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Konfirmasi QRIS" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="verifiedCheck">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Bukti dan nominal sudah diperiksa" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="payFieldsLabel4">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Total" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="totalValue">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Rp0" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="actions">
+      <AuxValues>
+        <AuxValue name="autoSetLayout" type="boolean" value="false" />
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0" />
+        <Property name="horizontalGap" type="int" value="8" />
+        <Property name="verticalGap" type="int" value="5" />
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JButton" name="checkoutButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Checkout" />
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkoutButtonActionPerformed" />
+          </Events>
+        </Component>
+        <Component class="javax.swing.JLabel" name="noteLabel">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="QRIS diproses manual oleh kasir." />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>
