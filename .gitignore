@@ -1,0 +1,9 @@
+/target/
+/nbproject/private/
+*.class
+
+/lib/
+*.local.properties
+
+/config/database.properties
+/dist/
