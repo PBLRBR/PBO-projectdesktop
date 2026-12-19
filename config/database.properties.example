@@ -1,0 +1,4 @@
+db.port=5432
+db.user=postgres
+db.password=ISI_PASSWORD_POSTGRES_KAMU
+db.name=simart_desktop
