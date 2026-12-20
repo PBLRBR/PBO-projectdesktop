@@ -7,3 +7,12 @@
 
 /config/database.properties
 /dist/
+# Compiled class files and Maven build folder
+target/
+*.class
+
+# VS Code & IDE settings
+.vscode/
+.classpath
+.project
+.settings/
