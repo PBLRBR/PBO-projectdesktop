@@ -1,4 +1,6 @@
+db.host=HOST_SESSION_POOLER_DARI_DASHBOARD
 db.port=5432
-db.user=postgres
-db.password=ISI_PASSWORD_POSTGRES_KAMU
-db.name=simart_desktop
+db.user=USERNAME_SESSION_POOLER_DARI_DASHBOARD
+db.password=ISI_PASSWORD_DATABASE_SUPABASE
+db.name=postgres
+db.sslmode=require

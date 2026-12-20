@@ -31,7 +31,7 @@ public final class JdbcRepository<T extends Identified> implements Repository<T>
     private List<T> query(String id) {
         return db.read(c -> {
             // select and idColumn are developer-defined constants, never user input.
-            String sql="SELECT * FROM ("+select+") AS records"+(id==null?"":" WHERE "+idColumn+" = ?")+" ORDER BY "+idColumn;
+            String sql="SELECT * FROM ("+select+") AS records"+(id==null?"":" WHERE "+idColumn+" = CAST(? AS integer)")+" ORDER BY "+idColumn;
             try (PreparedStatement p=c.prepareStatement(sql)) {
                 if(id!=null)p.setString(1,id);
                 try(ResultSet r=p.executeQuery()) {

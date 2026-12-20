@@ -19,8 +19,8 @@ public final class AppContext {
         persistent=true; auth=new AuthService(db);
         JdbcRepositories repos=new JdbcRepositories(db);
         buku=new BukuService(repos.buku(),repos.kategori(),db);
-        transaksi=new TransaksiService(buku,repos.transaksi(auth::requireUsername),db);
-        reservasi=new ReservasiService(repos.reservasi(),repos.ruangan(),db);
+        transaksi=new TransaksiService(buku,repos.transaksi(auth::requireUserId),db);
+        reservasi=new ReservasiService(repos.reservasi(auth::requireUserId),repos.ruangan(),db);
         kunjungan=new KunjunganService(repos.pengunjung(),repos.kunjungan(),db);
         dashboard=new DashboardService(buku,transaksi,reservasi,kunjungan);
     }

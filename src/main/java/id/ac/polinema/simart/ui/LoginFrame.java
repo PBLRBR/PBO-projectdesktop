@@ -17,8 +17,8 @@ public class LoginFrame extends javax.swing.JFrame {
         this.context=context;
         initComponents();
 
-        demoLabel.setText(context.persistent?"PostgreSQL lokal":"Mode demo: admin / admin123");
-        usernameField.setToolTipText("Masukkan username");
+        demoLabel.setText(context.persistent?"Supabase":"Mode demo: admin / admin123");
+        usernameField.setToolTipText("Masukkan email akun admin");
         passwordField.setEchoChar('*');
         loginButton.setMnemonic('M');
         getRootPane().setDefaultButton(loginButton);
@@ -58,7 +58,7 @@ public class LoginFrame extends javax.swing.JFrame {
         loginFields.add(usernameField);
         loginFields.add(loginFieldsLabel1);
         loginFields.add(passwordField);
-        loginFieldsLabel0.setText("Username");
+        loginFieldsLabel0.setText("Email");
         loginFieldsLabel1.setText("Password");
         demoLabel.setText("Akun demo: admin / admin123");
         actions.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 5));
