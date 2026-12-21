@@ -14,6 +14,14 @@ public final class JdbcRepositories {
     private final DatabaseConnection db;
     public JdbcRepositories(DatabaseConnection db) { this.db = db; }
 
+    private static String normalizeWhatsApp(String value) {
+        if (value == null) return "";
+        String digits = value.replaceAll("\\D", "");
+        if (digits.startsWith("62")) return "0" + digits.substring(2);
+        if (digits.startsWith("8")) return "0" + digits;
+        return digits;
+    }
+
     private static void update(Connection c, String sql, Object... args) throws SQLException {
         try (PreparedStatement p = c.prepareStatement(sql)) {
             for (int i = 0; i < args.length; i++) p.setObject(i + 1, args[i]);
@@ -65,12 +73,17 @@ public final class JdbcRepositories {
 
     public Repository<Reservasi> reservasi(Supplier<String> adminId) {
         return new JdbcRepository<>(db,
-            "SELECT r.*,t.nama_tempat,t.kapasitas FROM public.reservasi r JOIN public.tempat t USING(id_tempat)",
+            "SELECT r.*,t.nama_tempat,t.kapasitas FROM public.reservasi r "
+                    + "JOIN public.tempat t USING(id_tempat) "
+                    + "WHERE btrim(r.nama_acara) <> '' "
+                    + "AND btrim(r.penanggung_jawab) <> '' "
+                    + "AND regexp_replace(r.kontak_wa, '[^0-9]', '', 'g') "
+                    + "~ '^(08[0-9]{8,11}|628[0-9]{8,11}|8[0-9]{8,11})$'",
             "id_reservasi",
             (c, r) -> {
                 Ruangan tempat = new Ruangan(r.getString("id_tempat"), r.getString("nama_tempat"), r.getInt("kapasitas"));
                 Reservasi reservation = new Reservasi(r.getString("id_reservasi"), r.getString("nama_acara"),
-                        r.getString("penanggung_jawab"), r.getString("kontak_wa"), tempat,
+                        r.getString("penanggung_jawab"), normalizeWhatsApp(r.getString("kontak_wa")), tempat,
                         r.getObject("tanggal_acara", LocalDate.class), r.getObject("jam_mulai", LocalTime.class),
                         r.getObject("jam_selesai", LocalTime.class));
                 switch (StatusReservasi.valueOf(r.getString("status_reservasi").toUpperCase(Locale.ROOT))) {
@@ -85,7 +98,7 @@ public final class JdbcRepositories {
                     + "OVERRIDING SYSTEM VALUE VALUES (?::integer,?::integer,?::integer,?,?,?,?,?,?,?,?) "
                     + "ON CONFLICT(id_reservasi) DO UPDATE SET status_reservasi=EXCLUDED.status_reservasi,"
                     + "alasan_penolakan=EXCLUDED.alasan_penolakan",
-                    r.getId(), adminId.get(), r.getRuangan().id(), r.getAcara(), r.getPemohon(), r.getKontak(),
+                    r.getId(), adminId.get(), r.getRuangan().id(), r.getAcara(), r.getPemohon(), normalizeWhatsApp(r.getKontak()),
                     r.getTanggal(), r.getMulai(), r.getSelesai(), r.getStatus().name().toLowerCase(Locale.ROOT),
                     r.getAlasan().isBlank() ? null : r.getAlasan()));
     }
@@ -101,42 +114,61 @@ public final class JdbcRepositories {
     }
 
     public Repository<Pengunjung> pengunjung() {
-        return new JdbcRepository<>(
-            db,
-            "SELECT id_pengunjung,id_user,nama_pengunjung,no_hp "
-                    + "FROM public.pengunjung "
-                    + "WHERE nama_pengunjung IS NOT NULL "
-                    + "AND btrim(nama_pengunjung) <> '' "
-                    + "AND no_hp IS NOT NULL",
-            "id_pengunjung",
-            (c, r) -> visitor(r),
-            (c, p) -> {
-                if (p instanceof PengunjungMember) {
-                    return;
-                }
+    return new JdbcRepository<>(
+        db,
+        "SELECT id_pengunjung,id_user,nama_pengunjung,no_hp "
+                + "FROM public.pengunjung "
+                + "WHERE nama_pengunjung IS NOT NULL "
+                + "AND btrim(nama_pengunjung) <> '' "
+                + "AND no_hp IS NOT NULL",
+        "id_pengunjung",
+        (c, r) -> visitor(r),
+        (c, p) -> {
+            if (p instanceof PengunjungMember) {
+                return;
+            }
 
-                update(c,
-                    "INSERT INTO public.pengunjung(id_pengunjung,id_user,nama_pengunjung,no_hp) "
-                            + "OVERRIDING SYSTEM VALUE VALUES (?::integer,NULL,?,?) "
-                            + "ON CONFLICT(id_pengunjung) DO UPDATE "
-                            + "SET nama_pengunjung=EXCLUDED.nama_pengunjung,"
-                            + "no_hp=EXCLUDED.no_hp",
-                    p.getId(), p.getNama(), p.getNoHp());
-            });
-    }
+            update(c,
+                "INSERT INTO public.pengunjung(id_pengunjung,id_user,nama_pengunjung,no_hp) "
+                        + "OVERRIDING SYSTEM VALUE VALUES (?::integer,NULL,?,?) "
+                        + "ON CONFLICT(id_pengunjung) DO UPDATE "
+                        + "SET nama_pengunjung=EXCLUDED.nama_pengunjung,"
+                        + "no_hp=EXCLUDED.no_hp",
+                p.getId(), p.getNama(), p.getNoHp());
+        });
+}
 
     public Repository<Kunjungan> kunjungan() {
-        return new JdbcRepository<>(db,
-            "SELECT v.*,p.id_user,p.nama_pengunjung,p.no_hp FROM public.buku_tamu v "
-                    + "JOIN public.pengunjung p USING(id_pengunjung)",
+        return new JdbcRepository<>(
+            db,
+            "SELECT v.*,p.id_user,p.nama_pengunjung,p.no_hp "
+                    + "FROM public.buku_tamu v "
+                    + "JOIN public.pengunjung p USING(id_pengunjung) "
+                    + "WHERE p.nama_pengunjung IS NOT NULL "
+                    + "AND btrim(p.nama_pengunjung) <> '' "
+                    + "AND p.no_hp IS NOT NULL",
             "id_buku_tamu",
-            (c, r) -> new Kunjungan(r.getString("id_buku_tamu"), visitor(r),
-                    LocalDateTime.of(r.getObject("tanggal_kunjungan", LocalDate.class),
-                            r.getObject("jam_masuk", LocalTime.class)),
-                    Optional.ofNullable(r.getString("keperluan")).orElse("Kunjungan")),
-            (c, v) -> update(c, "INSERT INTO public.buku_tamu(id_buku_tamu,id_pengunjung,tanggal_kunjungan,jam_masuk,keperluan) "
-                    + "OVERRIDING SYSTEM VALUE VALUES (?::integer,?::integer,?,?,?)",
-                    v.id(), v.pengunjung().getId(), v.waktu().toLocalDate(), v.waktu().toLocalTime(), v.keperluan()));
+            (c, r) -> new Kunjungan(
+                r.getString("id_buku_tamu"),
+                visitor(r),
+                LocalDateTime.of(
+                    r.getObject("tanggal_kunjungan", LocalDate.class),
+                    r.getObject("jam_masuk", LocalTime.class)
+                ),
+                Optional.ofNullable(r.getString("keperluan")).orElse("Kunjungan")
+            ),
+            (c, v) -> update(
+                c,
+                "INSERT INTO public.buku_tamu"
+                        + "(id_buku_tamu,id_pengunjung,tanggal_kunjungan,jam_masuk,keperluan) "
+                        + "OVERRIDING SYSTEM VALUE VALUES (?::integer,?::integer,?,?,?)",
+                v.id(),
+                v.pengunjung().getId(),
+                v.waktu().toLocalDate(),
+                v.waktu().toLocalTime(),
+                v.keperluan()
+            )
+        );
     }
 
     public Repository<Transaksi> transaksi(Supplier<String> adminId) {
